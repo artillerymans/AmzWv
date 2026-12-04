@@ -1,6 +1,6 @@
 # AmzWv 设计与实施计划
 
-> 状态：M0–M3 完成（除 vhs 录屏），v1.0.0 GitHub Release 已发布；AUR 包待提交（2026-12-04）
+> 状态：M0–M3 完成（除 vhs 录屏），v1.0.0 GitHub Release 与 AUR 包均已发布（2026-12-04）
 >
 > 日期：2026-12-03（计划）、2026-12-04（实现）
 >
@@ -25,7 +25,7 @@ AmzWv 是「AMZ 水票计算」的终端版本：单屏完成运费、税金、�
 | 项目名 | AmzWv | 已定 |
 | 中文名 | AMZ 水票计算 | 沿用 |
 | 二进制 | `amzwv` | 已定 |
-| AUR 包名 | `amzwv`（源码）/ `amzwv-bin`（预编译） | 2026-12-04 查询均未占用，提交前复查 |
+| AUR 包名 | `amzwv`（源码）/ `amzwv-bin`（预编译） | 2026-12-04 均已发布 |
 | Go module | `github.com/artillerymans/amzwv` | 已写入 `go.mod`，发布前确认 |
 | 仓库 | `github.com/artillerymans/AmzWv` | 依 FeHelperKMP remote 推断，待确认 |
 | 首版 | `v1.0.0` | GitHub Release 已发布 |
@@ -454,7 +454,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 3. 打 `v1.0.0` tag；Release 工作流自动生成含 vendor 的 `amzwv-1.0.0.tar.gz`、`amzwv-linux-amd64`、`amzwv-linux-arm64`、`LICENSE`、`amzwv.1` 与 `SHA256SUMS` 并上传。
 4. 在 `packaging/aur` 与 `packaging/aur-bin` 分别运行 `updpkgsums`，再执行 `makepkg --printsrcinfo`、`namcap`、`makepkg -si`；验证两个二进制均为静态链接。
 5. 在干净 chroot（devtools）分别构建源码包与 `-bin` 包，确认源码包无网络依赖、`-bin` 包只访问 Release 资产。
-6. `git clone ssh://aur@aur.archlinux.org/amzwv.git` 与 `.../amzwv-bin.git`，分别提交 `PKGBUILD` 与 `.SRCINFO`，推送创建包。
+6. 已完成 2026-12-04：向 `ssh://aur@aur.archlinux.org/amzwv.git` 与 `.../amzwv-bin.git` 推送 `PKGBUILD` 与 `.SRCINFO`，创建包。
 7. 用 AUR 安装路径复验：`yay -S amzwv` 与 `yay -S amzwv-bin`，运行 `amzwv --version` 与一次完整计算。
 8. 记录 AUR 更新流程：改两个 PKGBUILD 的 `pkgver`/`pkgrel`、更新架构校验和、重生成 `.SRCINFO`、推送。
 
@@ -478,7 +478,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 | M3 视觉与文档 | 主题、NO_COLOR、帮助、man page、vhs、README 定稿 | 亮/暗主题与 NO_COLOR 验收；文档无占位符 |
 | M4 发布 | v1.0.0 tarball、PKGBUILD、AUR | 干净 chroot 安装成功；AUR 可安装 |
 
-M0–M2 已完成，M3 除 vhs 录屏外已完成；M4 未开始，等待发布身份与 AUR 包名复查。
+M0–M2 已完成，M3 除 vhs 录屏外已完成；M4 进行中：AUR 已发布，干净 chroot 与 `namcap` 验收待做。
 
 ## 10. 验收清单
 
@@ -506,6 +506,6 @@ M0–M2 已完成，M3 除 vhs 录屏外已完成；M4 未开始，等待发布�
 | --- | --- | --- |
 | 许可证 | MIT | 已按建议写入；发布前确认归属 |
 | 仓库地址与 module path | `github.com/artillerymans/AmzWv` / `.../amzwv` | README、安装命令、AUR `url` |
-| AUR 维护者身份 | 现有 GitHub 身份 | 首次推送 AUR 需要 SSH key |
+| AUR 维护者身份 | `zhiwei_zhurj` | 已确认并完成首次推送 |
 | man page 是否纳入首版 | 纳入 | 已写入 `docs/amzwv.1` |
 | 截图方式 | vhs，120×34 + 80×24 | README 不做假截图 |

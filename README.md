@@ -4,7 +4,7 @@ AMZ 水票计算的终端版本。
 
 在终端里估算亚马逊货物的运费、税金、贴标费用和优惠后的支付金额。
 
-> **v1.0.0**：GitHub Release 已发布；AUR 包（`amzwv` / `amzwv-bin`）待提交。源码构建、`go install` 与 Release 二进制可用。
+> **v1.0.0**：GitHub Release 与 AUR 包（`amzwv` / `amzwv-bin`）均已发布。源码构建、`go install` 与 Release 二进制可用。
 
 宽屏（100×30）下的界面：
 
@@ -70,7 +70,10 @@ AmzWv 把 FeHelperKMP 里的「AMZ 水票计算」搬到终端。它解决的是
 
 ## 安装
 
-### AUR（待提交）
+### AUR
+
+- `amzwv-bin`：<https://aur.archlinux.org/packages/amzwv-bin>
+- `amzwv`：<https://aur.archlinux.org/packages/amzwv>
 
 预编译静态二进制：
 
@@ -190,7 +193,7 @@ make dist       # 带 vendor 的发布 tarball
 
 推送 `v*` tag 会触发 `.github/workflows/release.yml`，构建 `amd64`/`aarch64` 静态二进制、源码 tarball、LICENSE、man page 与 `SHA256SUMS`，供 `amzwv-bin` 下载。
 
-AUR 模板在 [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD)，发布时才同步到 AUR 仓库。
+AUR 模板在 [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD) 与 [`packaging/aur-bin/PKGBUILD`](packaging/aur-bin/PKGBUILD)，已同步到 AUR 的 `amzwv` 与 `amzwv-bin` 仓库。
 发布前必须通过 `docs/PLAN.md` 第 10 节的验收清单。
 
 ## 来源
