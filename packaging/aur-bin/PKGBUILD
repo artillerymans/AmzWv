@@ -1,4 +1,4 @@
-# Maintainer: artillerymans <zhiwei.zhurj@gmail.com>
+# Maintainer: zhiwei_zhurj <zhiwei.zhurj@gmail.com>
 # AUR package: amzwv-bin
 # Installs the static binaries published on GitHub Releases. The source
 # package (amzwv) builds from a vendored tarball instead.
