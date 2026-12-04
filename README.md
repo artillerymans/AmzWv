@@ -70,6 +70,21 @@ AmzWv 把 FeHelperKMP 里的「AMZ 水票计算」搬到终端。它解决的是
 
 ## 安装
 
+### GitHub Release 二进制
+
+Linux、macOS 与 Windows 的 `amd64` / `arm64` 静态二进制见 [Releases](https://github.com/artillerymans/AmzWv/releases/latest)。
+
+| 平台 | 架构 | 文件 |
+| --- | --- | --- |
+| Linux | x86_64 | `amzwv-linux-amd64` |
+| Linux | aarch64 | `amzwv-linux-arm64` |
+| macOS | Intel | `amzwv-darwin-amd64` |
+| macOS | Apple Silicon | `amzwv-darwin-arm64` |
+| Windows | x86_64 | `amzwv-windows-amd64.exe` |
+| Windows | ARM64 | `amzwv-windows-arm64.exe` |
+
+macOS 与 Windows 产物由 Linux 交叉编译，尚未在真实 macOS/Windows 终端上验收。macOS 下载后如无可执行位，运行 `chmod +x amzwv-darwin-*`。
+
 ### AUR
 
 - `amzwv-bin`：<https://aur.archlinux.org/packages/amzwv-bin>
@@ -191,7 +206,7 @@ make run        # 直接运行
 make dist       # 带 vendor 的发布 tarball
 ```
 
-推送 `v*` tag 会触发 `.github/workflows/release.yml`，构建 `amd64`/`aarch64` 静态二进制、源码 tarball、LICENSE、man page 与 `SHA256SUMS`，供 `amzwv-bin` 下载。
+推送 `v*` tag 会触发 `.github/workflows/release.yml`，构建 Linux、macOS、Windows 的 `amd64`/`arm64` 静态二进制、源码 tarball、LICENSE、man page 与 `SHA256SUMS`，供 `amzwv-bin` 与跨平台下载使用。
 
 AUR 模板在 [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD) 与 [`packaging/aur-bin/PKGBUILD`](packaging/aur-bin/PKGBUILD)，已同步到 AUR 的 `amzwv` 与 `amzwv-bin` 仓库。
 发布前必须通过 `docs/PLAN.md` 第 10 节的验收清单。
