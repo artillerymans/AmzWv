@@ -1,0 +1,109 @@
+.TH AMZWV 1 "2026-12-04" "amzwv 1.0.0" "User Commands"
+.SH NAME
+amzwv \- terminal calculator for Amazon freight, tax, labeling and discount costs
+.SH SYNOPSIS
+.B amzwv
+.RB [ \-\-theme=auto|light|dark ]
+.RB [ \-\-no-color ]
+.RB [ \-\-version ]
+.RB [ \-\-help ]
+.SH DESCRIPTION
+.B amzwv
+is a single-screen terminal calculator. Enter the freight unit price, volume,
+declaration percentage, tax percentage, exchange rate, product rows, labeling
+prices, box count and discount unit price, then press Enter to settle. Section
+totals are shown in bold gold at the right edge and the amount to pay is
+shown below the discount row in bold red. No background is painted. The remove
+action is rendered as [ remove ] and, when focused, is preceded by a local
+marker while the footer reads Enter remove. The interface is in Simplified Chinese.
+.PP
+Input fields accept digits and at most one decimal point. Product quantity
+and box count accept digits only. Pasted text is filtered the same way. Empty
+values, ranges and integer rules are still checked when Enter is pressed.
+
+Nothing is written to disk. All input lives in memory and is discarded when
+the program exits.
+.SH OPTIONS
+.TP
+.BI \-\-theme= auto|light|dark
+Choose the color theme. The default,
+.BR auto ,
+follows the terminal background reported by the terminal.
+.TP
+.B \-\-no-color
+Disable colors while keeping structure and text weight. The environment
+variable
+.B NO_COLOR
+has the same effect.
+.TP
+.B \-\-version
+Print the version and exit.
+.TP
+.B \-\-help
+Print usage, keys and formulas, then exit.
+.SH KEYS
+.TP
+.B Tab / Shift+Tab
+Next / previous input.
+.TP
+.B Up / Down
+Previous / next input.
+.TP
+.B Left / Right
+Move the cursor inside the current input.
+.TP
+.B Enter
+Validate every input and calculate. On the add-product or remove-product
+row, perform that action instead; the footer names the current action.
+.TP
+.B Ctrl+N
+Append a product row.
+.TP
+.B Ctrl+C
+Quit.
+.SH MOUSE
+.TP
+.B Click
+Focus a field. Click the add-product or remove-product action to run it.
+.TP
+.B Wheel
+Scroll the form when it is taller than the visible area.
+.SH FORMULAS
+The same formulas are shown at the bottom of the interface.
+Product declared value = sum of (unit price x quantity).
+.br
+Freight = freight unit price x volume.
+.br
+Tax = declared value x (declaration rate / 100) x (tax rate / 100) x exchange rate.
+.br
+Labeling = total quantity x small label price + box count x large label price.
+.br
+Discount = discount unit price x volume.
+.br
+Amount to pay = freight + tax + labeling - discount.
+.PP
+Percentages are entered as whole numbers: 20 means 20%. A discount larger
+than the other costs is allowed and produces a negative amount.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+When set to a non-empty value, colors are disabled.
+.TP
+.B TERM
+Used by the terminal library for capability detection.
+.SH FILES
+None.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Not run in an interactive terminal, or the TUI failed.
+.TP
+.B 2
+Invalid command-line arguments.
+.SH BUGS
+Report bugs at https://github.com/artillerymans/AmzWv/issues
+.SH SEE ALSO
+.BR go (1)
