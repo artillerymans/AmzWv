@@ -72,7 +72,7 @@ AmzWv 把 FeHelperKMP 里的「AMZ 水票计算」搬到终端。它解决的是
 
 ### GitHub Release 二进制
 
-Linux、macOS 与 Windows 的 `amd64` / `arm64` 静态二进制见 [Releases](https://github.com/artillerymans/AmzWv/releases/latest)。
+Linux、macOS 与 Windows 的 `amd64` / `arm64` 静态二进制由 Release 工作流生成；下一次 `v*` tag 起自动上传。
 
 | 平台 | 架构 | 文件 |
 | --- | --- | --- |
@@ -84,6 +84,8 @@ Linux、macOS 与 Windows 的 `amd64` / `arm64` 静态二进制见 [Releases](ht
 | Windows | ARM64 | `amzwv-windows-arm64.exe` |
 
 macOS 与 Windows 产物由 Linux 交叉编译，尚未在真实 macOS/Windows 终端上验收。macOS 下载后如无可执行位，运行 `chmod +x amzwv-darwin-*`。
+
+> 当前 `v1.0.0` Release 的 macOS/Windows 资产补传受 GitHub token 的 Release 写权限限制，尚未上传；Linux 资产与 AUR 不受影响。
 
 ### AUR
 
