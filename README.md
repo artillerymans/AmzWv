@@ -4,7 +4,7 @@ AMZ 水票计算的终端版本。
 
 在终端里估算亚马逊货物的运费、税金、贴标费用和优惠后的支付金额。
 
-> **v1.0.0**：GitHub Release 与 AUR 包（`amzwv` / `amzwv-bin`）均已发布。源码构建、`go install` 与 Release 二进制可用。
+> **v1.0.1**：GitHub Release 与 AUR 包（`amzwv` / `amzwv-bin`）已发布。源码构建、`go install` 与 Release 二进制可用。
 
 宽屏（100×30）下的界面：
 
@@ -85,7 +85,7 @@ Linux、macOS 与 Windows 的 `amd64` / `arm64` 静态二进制由 Release 工�
 
 macOS 与 Windows 产物由 Linux 交叉编译，尚未在真实 macOS/Windows 终端上验收。macOS 下载后如无可执行位，运行 `chmod +x amzwv-darwin-*`。
 
-> 当前 `v1.0.0` Release 的 macOS/Windows 资产补传受 GitHub token 的 Release 写权限限制，尚未上传；Linux 资产与 AUR 不受影响。
+> v1.0.1 Release 起包含 macOS/Windows 资产；v1.0.0 仅 Linux。
 
 ### AUR
 

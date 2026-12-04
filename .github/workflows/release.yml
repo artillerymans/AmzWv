@@ -44,7 +44,13 @@ jobs:
               -o "$output" ./cmd/amzwv
           done
           cp LICENSE docs/amzwv.1 dist/
-          sha256sum dist/amzwv-* dist/LICENSE dist/amzwv.1 > dist/SHA256SUMS
+          sha256sum \
+            dist/amzwv-linux-* \
+            dist/amzwv-darwin-* \
+            dist/amzwv-windows-*.exe \
+            dist/LICENSE \
+            dist/amzwv.1 \
+            dist/amzwv-*.tar.gz > dist/SHA256SUMS
 
       - name: Publish release assets
         uses: softprops/action-gh-release@v2

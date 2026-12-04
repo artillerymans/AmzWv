@@ -1,6 +1,6 @@
 # AmzWv 设计与实施计划
 
-> 状态：M0–M3 完成（除 vhs 录屏），v1.0.0 GitHub Release 与 AUR 包已发布；Release 工作流已支持 macOS/Windows，v1.0.0 补传待 Release 写权限（2026-12-04）
+> 状态：M0–M3 完成（除 vhs 录屏），v1.0.1 GitHub Release（含 Linux/macOS/Windows）与 AUR 1.0.0 已发布（2026-12-04）
 >
 > 日期：2026-12-03（计划）、2026-12-04（实现）
 >
@@ -478,7 +478,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 | M3 视觉与文档 | 主题、NO_COLOR、帮助、man page、vhs、README 定稿 | 亮/暗主题与 NO_COLOR 验收；文档无占位符 |
 | M4 发布 | v1.0.0 tarball、PKGBUILD、AUR、三平台二进制 | 干净 chroot 安装成功；AUR 可安装；Release 含 Linux/macOS/Windows 产物 |
 
-M0–M2 已完成，M3 除 vhs 录屏外已完成；M4 进行中：AUR 已发布，三平台交叉构建已通过；v1.0.0 Release 补传待 Release 写权限，干净 chroot 与 macOS/Windows 实机验收待做。
+M0–M2 已完成，M3 除 vhs 录屏外已完成；M4 进行中：v1.0.1 Release 含三平台产物，AUR 为 1.0.0；干净 chroot 与 macOS/Windows 实机验收待做。
 
 ## 10. 验收清单
 
@@ -509,5 +509,4 @@ M0–M2 已完成，M3 除 vhs 录屏外已完成；M4 进行中：AUR 已发布
 | AUR 维护者身份 | `zhiwei_zhurj` | 已确认并完成首次推送 |
 | man page 是否纳入首版 | 纳入 | 已写入 `docs/amzwv.1` |
 | Windows/macOS 实机验收 | 使用 Release 交叉编译产物 | 尚未在真实系统终端运行 |
-| v1.0.0 Release 补传 | 需要 Release 写权限的 GitHub token | 当前 `gh` 返回 403；下一次 `v*` tag 会自动附带 |
 | 截图方式 | vhs，120×34 + 80×24 | README 不做假截图 |
