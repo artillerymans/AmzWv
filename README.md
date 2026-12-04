@@ -72,11 +72,23 @@ AmzWv 把 FeHelperKMP 里的「AMZ 水票计算」搬到终端。它解决的是
 
 ### AUR（`v1.0.0` 发布后）
 
+预编译静态二进制：
+
+```bash
+yay -S amzwv-bin
+# 或
+paru -S amzwv-bin
+```
+
+从源码 + vendor 构建：
+
 ```bash
 yay -S amzwv
 # 或
 paru -S amzwv
 ```
+
+`amzwv-bin` 从 GitHub Release 下载 `amd64` / `aarch64` 静态二进制、LICENSE 与 man page；AUR 本身只托管 PKGBUILD，不存放二进制。它会 `provides`/`conflicts` `amzwv`，两个包安装同一个 `/usr/bin/amzwv`，不要同时安装。
 
 ### go install（发布后）
 
@@ -175,6 +187,8 @@ make build      # 静态二进制
 make run        # 直接运行
 make dist       # 带 vendor 的发布 tarball
 ```
+
+推送 `v*` tag 会触发 `.github/workflows/release.yml`，构建 `amd64`/`aarch64` 静态二进制、源码 tarball、LICENSE、man page 与 `SHA256SUMS`，供 `amzwv-bin` 下载。
 
 AUR 模板在 [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD)，发布时才同步到 AUR 仓库。
 发布前必须通过 `docs/PLAN.md` 第 10 节的验收清单。

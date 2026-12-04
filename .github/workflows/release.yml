@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build source tarball with vendor
+        run: make dist VERSION="${GITHUB_REF_NAME#v}"
+
+      - name: Build static binaries
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          for arch in amd64 arm64; do
+            CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build \
+              -trimpath -buildvcs=false \
+              -ldflags "-s -w -X github.com/artillerymans/amzwv/internal/version.Version=$version" \
+              -o "dist/amzwv-linux-$arch" ./cmd/amzwv
+          done
+          cp LICENSE docs/amzwv.1 dist/
+          sha256sum \
+            dist/amzwv-linux-amd64 \
+            dist/amzwv-linux-arm64 \
+            dist/LICENSE \
+            dist/amzwv.1 \
+            "dist/amzwv-$version.tar.gz" > dist/SHA256SUMS
+
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/amzwv-linux-amd64
+            dist/amzwv-linux-arm64
+            dist/LICENSE
+            dist/amzwv.1
+            dist/SHA256SUMS
+            dist/amzwv-*.tar.gz

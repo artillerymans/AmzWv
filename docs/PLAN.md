@@ -25,7 +25,7 @@ AmzWv 是「AMZ 水票计算」的终端版本：单屏完成运费、税金、�
 | 项目名 | AmzWv | 已定 |
 | 中文名 | AMZ 水票计算 | 沿用 |
 | 二进制 | `amzwv` | 已定 |
-| AUR 包名 | `amzwv` | 2026-12-03 查询未占用，提交前复查 |
+| AUR 包名 | `amzwv`（源码）/ `amzwv-bin`（预编译） | 2026-12-04 查询均未占用，提交前复查 |
 | Go module | `github.com/artillerymans/amzwv` | 已写入 `go.mod`，发布前确认 |
 | 仓库 | `github.com/artillerymans/AmzWv` | 依 FeHelperKMP remote 推断，待确认 |
 | 首版 | `v1.0.0` | 计划 |
@@ -334,7 +334,9 @@ AmzWv/
 │   ├── PLAN.md                   # 本文件
 │   └── amzwv.1                   # man page（M3）
 ├── demo/demo.tape                # vhs 录屏脚本（M4，发布时生成）
-├── packaging/aur/PKGBUILD        # AUR 模板，发布时同步到 AUR 仓库
+├── packaging/aur/PKGBUILD        # AUR 源码包模板
+├── packaging/aur-bin/PKGBUILD    # AUR 预编译包模板
+├── .github/workflows/release.yml # tag 触发的发布资产构建
 ├── README.md
 ├── LICENSE                       # 待定
 ├── Makefile
@@ -408,7 +410,12 @@ README 同时承担“项目自述”，不另建一份重复文档：
 
 ### 打包策略
 
-从源码构建，不发布预编译二进制。发布 tarball 内提交 `vendor/`，AUR 构建在离线/干净 chroot 中完成，不依赖构建时联网拉取 Go module。
+同时维护两个 AUR 包：
+
+- `amzwv`：从含 `vendor/` 的源码 tarball 构建，适合在意可复现性、愿意安装 Go 的用户。
+- `amzwv-bin`：安装 GitHub Release 中的静态二进制，适合只想要即成即用包的用户；AUR 只托管 PKGBUILD，二进制仍从 Release 下载。
+
+两个包都安装 `/usr/bin/amzwv`；`amzwv-bin` 声明 `provides=('amzwv')` 与 `conflicts=('amzwv')`。
 
 | PKGBUILD 字段 | 计划值 |
 | --- | --- |
@@ -417,7 +424,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 | `pkgdesc` | `Terminal calculator for Amazon freight, tax, labeling and discount costs` |
 | `arch` | `x86_64 aarch64` |
 | `url` | `https://github.com/artillerymans/AmzWv` |
-| `license` | `MIT`（待作者确认） |
+| `license` | `MIT`（仓库 LICENSE） |
 | `makedepends` | `go` |
 | `depends` | 无（`CGO_ENABLED=0`，安装后验 `ldd`） |
 | `source` | GitHub Release 资产 `amzwv-$pkgver.tar.gz`，含 vendor |
@@ -425,25 +432,40 @@ README 同时承担“项目自述”，不另建一份重复文档：
 | `check` | `go test ./...` |
 | `package` | 二进制、LICENSE、man page |
 
+`amzwv-bin` 的字段：
+
+| PKGBUILD 字段 | 计划值 |
+| --- | --- |
+| `pkgname` | `amzwv-bin` |
+| `pkgver` / `pkgrel` | `1.0.0` / `1` |
+| `arch` | `x86_64 aarch64` |
+| `provides` / `conflicts` | `amzwv` / `amzwv` |
+| `source` | Release 资产 `LICENSE`、`amzwv.1` |
+| `source_x86_64` / `source_aarch64` | `amzwv-linux-amd64` / `amzwv-linux-arm64` |
+| `sha256sums*` | 发布后按架构生成 |
+| `options` | `!strip`（保留发布时的二进制） |
+| `depends` | 无（静态链接） |
+| `package` | 安装二进制、LICENSE、man page |
+
 ### 发布流程
 
 1. 确认许可证与代码归属，提交 `LICENSE`；PKGBUILD 的 `license` 与文件一致。
 2. 确认仓库地址、module path、AUR 维护者身份。
-3. 打 `v1.0.0` tag；用 `git archive --prefix=amzwv-1.0.0/` 生成含 vendor 的源码包。
-4. 在干净 Arch 环境执行 `makepkg --printsrcinfo`、`namcap`、`makepkg -si`，检查二进制静态链接与退出码。
-5. 在干净 chroot（devtools）再构建一次，确认无网络依赖。
-6. `git clone ssh://aur@aur.archlinux.org/amzwv.git`，提交 `PKGBUILD` 与 `.SRCINFO`，推送创建包。
-7. 用 AUR 安装路径复验：`yay -S amzwv`，运行 `amzwv --version` 与一次完整计算。
-8. 记录 AUR 更新流程：改 `pkgver`/`pkgrel`、更新校验和、重生成 `.SRCINFO`、推送。
+3. 打 `v1.0.0` tag；Release 工作流自动生成含 vendor 的 `amzwv-1.0.0.tar.gz`、`amzwv-linux-amd64`、`amzwv-linux-arm64`、`LICENSE`、`amzwv.1` 与 `SHA256SUMS` 并上传。
+4. 在 `packaging/aur` 与 `packaging/aur-bin` 分别运行 `updpkgsums`，再执行 `makepkg --printsrcinfo`、`namcap`、`makepkg -si`；验证两个二进制均为静态链接。
+5. 在干净 chroot（devtools）分别构建源码包与 `-bin` 包，确认源码包无网络依赖、`-bin` 包只访问 Release 资产。
+6. `git clone ssh://aur@aur.archlinux.org/amzwv.git` 与 `.../amzwv-bin.git`，分别提交 `PKGBUILD` 与 `.SRCINFO`，推送创建包。
+7. 用 AUR 安装路径复验：`yay -S amzwv` 与 `yay -S amzwv-bin`，运行 `amzwv --version` 与一次完整计算。
+8. 记录 AUR 更新流程：改两个 PKGBUILD 的 `pkgver`/`pkgrel`、更新架构校验和、重生成 `.SRCINFO`、推送。
 
 ### 发布风险
 
 | 风险 | 影响 | 对策 |
 | --- | --- | --- |
-| 许可证未定 | 不能提交 AUR | 发布前阻塞处理，建议 MIT |
+| Release 资产缺失或与 tag 不一致 | `-bin` 包无法安装 | tag 触发发布工作流；用 SHA256SUMS 与 `updpkgsums` 核对 |
 | 构建时拉 module | 干净 chroot 失败 | vendor 进 tarball，`GOFLAGS=-mod=vendor` |
 | 仓库名大小写 | `go install` 路径不一致 | module 用小写；发布前实测 `go install` |
-| AUR 包名被占用 | 无法发布 | 提交前用 RPC 复查；备选 `amz-water`、`amzwv-bin` 不使用 |
+| AUR 包名被占用 | 无法发布 | 提交前分别复查 `amzwv`、`amzwv-bin`；备选 `amz-water` |
 | CJK 宽度偏差 | 边框错位 | `lipgloss.Width` + 多宽度快照测试 |
 
 ## 9. 里程碑
@@ -475,7 +497,7 @@ M0–M2 已完成，M3 除 vhs 录屏外已完成；M4 未开始，等待发布�
 - [x] 输入框拒绝数字之外的字符；数量和箱数拒绝小数点；粘贴同样过滤。
 - [x] `go vet ./...`、`go test ./...` 通过；视图宽度断言通过。
 - [x] `amzwv --version` 正确；二进制无动态依赖。
-- [ ] AUR 干净 chroot 构建、安装、卸载通过；`namcap` 无阻断项。
+- [ ] AUR 源码包与 `-bin` 包均在干净 chroot 构建、安装、卸载通过；`namcap` 无阻断项。
 - [x] README 的安装、键位、公式与实际行为一致，无未验证平台声明。
 
 ## 11. 待确认
