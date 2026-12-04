@@ -2,3 +2,10 @@
 /dist/
 /tmpdump/
 /vendor/
+/packaging/**/src/
+/packaging/**/pkg/
+/packaging/**/*.pkg.tar.*
+/packaging/aur/*.tar.gz
+/packaging/aur-bin/amzwv-linux-*
+/packaging/aur-bin/LICENSE
+/packaging/aur-bin/amzwv.1

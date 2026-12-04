@@ -10,9 +10,10 @@ url='https://github.com/artillerymans/AmzWv'
 license=('MIT')
 depends=()
 makedepends=('go')
+options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/artillerymans/AmzWv/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-# Run `updpkgsums` on the release tarball before publishing to the AUR.
-sha256sums=('SKIP')
+# Checksums pinned to the v1.0.0 release asset.
+sha256sums=('485659d3bd39bc03fd5491fe4a4b22872c4e800d1673df82f08f1126ab9aecbf')
 
 build() {
   cd "$pkgname-$pkgver"

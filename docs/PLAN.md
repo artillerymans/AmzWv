@@ -1,6 +1,6 @@
 # AmzWv 设计与实施计划
 
-> 状态：M0–M2 完成，M3 除 vhs 录屏外完成（2026-12-04）；M4 发布待执行
+> 状态：M0–M3 完成（除 vhs 录屏），v1.0.0 GitHub Release 已发布；AUR 包待提交（2026-12-04）
 >
 > 日期：2026-12-03（计划）、2026-12-04（实现）
 >
@@ -28,7 +28,7 @@ AmzWv 是「AMZ 水票计算」的终端版本：单屏完成运费、税金、�
 | AUR 包名 | `amzwv`（源码）/ `amzwv-bin`（预编译） | 2026-12-04 查询均未占用，提交前复查 |
 | Go module | `github.com/artillerymans/amzwv` | 已写入 `go.mod`，发布前确认 |
 | 仓库 | `github.com/artillerymans/AmzWv` | 依 FeHelperKMP remote 推断，待确认 |
-| 首版 | `v1.0.0` | 计划 |
+| 首版 | `v1.0.0` | GitHub Release 已发布 |
 | 目标平台 | Arch Linux `x86_64`、`aarch64` | AUR 包 |
 | 其他平台 | 源码构建，暂不宣称验证 | 非目标 |
 | 界面语言 | 简体中文 | 沿用 |
@@ -428,7 +428,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 | `makedepends` | `go` |
 | `depends` | 无（`CGO_ENABLED=0`，安装后验 `ldd`） |
 | `source` | GitHub Release 资产 `amzwv-$pkgver.tar.gz`，含 vendor |
-| `sha256sums` | 发布时生成 |
+| `sha256sums` | 已按 v1.0.0 资产固定 |
 | `check` | `go test ./...` |
 | `package` | 二进制、LICENSE、man page |
 
@@ -442,7 +442,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 | `provides` / `conflicts` | `amzwv` / `amzwv` |
 | `source` | Release 资产 `LICENSE`、`amzwv.1` |
 | `source_x86_64` / `source_aarch64` | `amzwv-linux-amd64` / `amzwv-linux-arm64` |
-| `sha256sums*` | 发布后按架构生成 |
+| `sha256sums*` | 已按 v1.0.0 资产固定 |
 | `options` | `!strip`（保留发布时的二进制） |
 | `depends` | 无（静态链接） |
 | `package` | 安装二进制、LICENSE、man page |

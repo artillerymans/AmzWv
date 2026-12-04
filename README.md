@@ -4,7 +4,7 @@ AMZ 水票计算的终端版本。
 
 在终端里估算亚马逊货物的运费、税金、贴标费用和优惠后的支付金额。
 
-> **开发中**：`v1.0.0` 尚未发布。AUR 与 `go install` 命令在发布后可用；源码构建和本地运行现在可用。
+> **v1.0.0**：GitHub Release 已发布；AUR 包（`amzwv` / `amzwv-bin`）待提交。源码构建、`go install` 与 Release 二进制可用。
 
 宽屏（100×30）下的界面：
 
@@ -70,7 +70,7 @@ AmzWv 把 FeHelperKMP 里的「AMZ 水票计算」搬到终端。它解决的是
 
 ## 安装
 
-### AUR（`v1.0.0` 发布后）
+### AUR（待提交）
 
 预编译静态二进制：
 
@@ -90,7 +90,7 @@ paru -S amzwv
 
 `amzwv-bin` 从 GitHub Release 下载 `amd64` / `aarch64` 静态二进制、LICENSE 与 man page；AUR 本身只托管 PKGBUILD，不存放二进制。它会 `provides`/`conflicts` `amzwv`，两个包安装同一个 `/usr/bin/amzwv`，不要同时安装。
 
-### go install（发布后）
+### go install
 
 ```bash
 go install github.com/artillerymans/amzwv/cmd/amzwv@latest
