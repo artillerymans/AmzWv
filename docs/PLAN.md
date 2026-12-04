@@ -403,7 +403,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 ### 其他文档
 
 - `docs/amzwv.1`：man page，包含 SYNOPSIS、KEYS、FORMULAS、FILES（无持久化文件）、BUGS 指向仓库。
-- AUR 的 `pkgdesc` 用英文，控制在 80 字符内：`Terminal calculator for Amazon freight, tax, labeling and discount costs`。
+- AUR 的 `pkgdesc` 用中文，控制在 80 字符内：`亚马逊水票计算终端版：运费、税金、贴标与优惠`。
 - 发布后才添加 AUR 版本徽章；当前不放假徽章或未经验证的截图。
 
 ## 8. AUR 发布计划
@@ -421,7 +421,7 @@ README 同时承担“项目自述”，不另建一份重复文档：
 | --- | --- |
 | `pkgname` | `amzwv` |
 | `pkgver` / `pkgrel` | `1.0.0` / `1` |
-| `pkgdesc` | `Terminal calculator for Amazon freight, tax, labeling and discount costs` |
+| `pkgdesc` | `亚马逊水票计算终端版：运费、税金、贴标与优惠` |
 | `arch` | `x86_64 aarch64` |
 | `url` | `https://github.com/artillerymans/AmzWv` |
 | `license` | `MIT`（仓库 LICENSE） |
