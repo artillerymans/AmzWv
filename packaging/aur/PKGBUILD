@@ -1,4 +1,4 @@
-# Maintainer: artillerymans
+# Maintainer: artillerymans <zhiwei.zhurj@gmail.com>
 # Release template. The published AUR package uses a GitHub Release tarball
 # that contains vendor/ so the build works offline in a clean chroot.
 pkgname=amzwv
