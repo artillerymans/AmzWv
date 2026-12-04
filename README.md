@@ -185,39 +185,7 @@ make build
 | 箱数 | 17 |
 | 优惠单价 | 0 元/立方 |
 
-默认值只用于启动；修改后不会保存。
-
-## 界面设计
-
-- 总账结构：双线页眉、节标题下划线、各部分之间的苔色虚线、产品行号、右侧金额列、优惠下方红色应付金额；没有侧边票据或卡片。
-- 计算结果以金色加粗就地显示在各节标题右侧；优惠下方只保留红色加粗的应付合计，避免把同一组数字展示两次。
-- 唯一重点：应付合计使用常规字体的红色加粗，独占优惠下方的整行；各节金额用金色加粗，字段值保持常规字重。
-- 颜色只做前景，并承担结构与账目层级：苔绿结构、砂色辅助、靛青焦点、金色计算金额、朱红错误与应付合计；背景完全交给终端。
-- 焦点与错误都不只靠颜色：焦点用 `›`、加粗和字段下划线，错误用 `!` + 文字；底栏键名加粗。
-- 计算规则常驻底部，每条规则一行；表单超高时左侧出现 `↑`/`↓`，滚轮可滚动。鼠标可点击字段和动作。计算成功后自动滚到应付行。
-- 终端字号固定，应付金额靠红色、加粗和独立一行强调；没有装饰动画，Enter 后金额与应付合计直接出现。
-
-完整的设计说明、键位决策、宽窄屏草图与 AUR 发布计划见 [`docs/PLAN.md`](docs/PLAN.md)。
-
-## 开发
-
-```bash
-make check      # go vet + go test
-make build      # 静态二进制
-make run        # 直接运行
-make dist       # 带 vendor 的发布 tarball
-```
-
-推送 `v*` tag 会触发 `.github/workflows/release.yml`，构建 Linux、macOS、Windows 的 `amd64`/`arm64` 静态二进制、源码 tarball、LICENSE、man page 与 `SHA256SUMS`，供 `amzwv-bin` 与跨平台下载使用。
-
-AUR 模板在 [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD) 与 [`packaging/aur-bin/PKGBUILD`](packaging/aur-bin/PKGBUILD)，已同步到 AUR 的 `amzwv` 与 `amzwv-bin` 仓库。
-发布前必须通过 `docs/PLAN.md` 第 10 节的验收清单。
-
-## 来源
-
-功能和默认值移植自 [FeHelperKMP](https://github.com/artillerymans/FeHelperKMP) 的 `shared/src/commonMain/kotlin/com/artillery/fehelper/amz/AmzCalculator.kt`。
-
-本项目是独立工具，与 Amazon 无关联；“AMZ”仅用于说明估算对象。
+默认值只用于启动；修改后不会保存.
 
 ## 许可证
 
